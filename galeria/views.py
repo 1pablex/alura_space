@@ -1,8 +1,13 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponse
+from galeria.models import Fotografia
+
 
 def index(request):
-    return render(request, 'galeria/index.html')
+    fotografias = Fotografia.objects.all()
+    return render(request, 'galeria/index.html', {'cards': fotografias})
 
-def imagem(request):
-    return render(request, 'galeria/imagem.html')
+def imagem(request, fotografia_id):
+    print("entrou na view")
+    fotografia = get_object_or_404(Fotografia, pk=fotografia_id)
+    return render(request, 'galeria/imagem.html', {'fotografia': fotografia})
