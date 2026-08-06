@@ -197,7 +197,7 @@ table {
 .imagem {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: 100%;
 }
 
 .imagem__conteudo {
@@ -205,7 +205,8 @@ table {
     display: flex;
     flex-direction: column;
     border-radius: 20px 20px 0 0;
-    width: 950px;
+    width: 100%;
+    max-width: 1100px;
 }
 
 .imagem__imagem {
@@ -330,6 +331,11 @@ table {
 .principal {
     display: flex;
     justify-content: space-between;
+}
+
+.conteudo {
+    flex: 1;
+    width: 100%;
 }
 
 .rodape {
